@@ -14,7 +14,7 @@ $featuredHotels = $pdo->query(
      LEFT JOIN rooms r ON r.hotel_id = h.id AND r.is_active = 1
      LEFT JOIN reviews rv ON rv.hotel_id = h.id
      WHERE h.is_active = 1
-     GROUP BY h.id
+     GROUP BY h.id, d.name
      ORDER BY h.star_rating DESC, avg_rating DESC
      LIMIT 8"
 )->fetchAll();
