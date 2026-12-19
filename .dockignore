@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.local
+node_modules
+uploads
+*.log
+README.md
+.DS_Store
+Thumbs.db
