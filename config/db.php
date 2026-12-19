@@ -1,17 +1,39 @@
 <?php
-$host = "localhost";
-$dbname = "hotel_booking";
-$username = "root";
-$password = "";
+/**
+ * Database connection helper (short-lived per-request PDO with SSL support).
+ */
 
-try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password
-    );
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    die("Database connection failed. Check config/db.php and make sure MySQL is running.");
+function getPDO(): PDO
+{
+    static $pdo = null;
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+
+    $host = getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? 'db');
+    $port = getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ?? '3306');
+    $name = getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ?? 'staysafe');
+    $user = getenv('DB_USER') ?: ($_ENV['DB_USER'] ?? 'staysafe_user');
+    $pass = getenv('DB_PASS') ?: ($_ENV['DB_PASS'] ?? 'staysafe_pass');
+    $ssl  = strtolower((string)(getenv('DB_SSL') ?: ($_ENV['DB_SSL'] ?? 'false'))) === 'true';
+    $sslCa = getenv('DB_SSL_CA') ?: ($_ENV['DB_SSL_CA'] ?? '');
+
+    $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ];
+
+    if ($ssl) {
+        if ($sslCa !== '' && is_file($sslCa)) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+        } else {
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+        }
+    }
+
+    $pdo = new PDO($dsn, $user, $pass, $options);
+    return $pdo;
 }
