@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" width="210" height="44" role="img" aria-label="STAYSAFE Logo">
+  <defs>
+    <linearGradient id="ssGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B6E6E"/>
+      <stop offset="100%" stop-color="#12304A"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield -->
+  <path d="M22 3 L38 9 V21 C38 31 30.5 38.5 22 41 C13.5 38.5 6 31 6 21 V9 Z" fill="url(#ssGrad)"/>
+  <!-- House / Bed icon inside shield -->
+  <path d="M13 21 L22 14 L31 21 V30 H25 V24 H19 V30 H13 Z" fill="#F4E9D8"/>
+  <circle cx="22" cy="19" r="1.8" fill="#FF6B4A"/>
+  <!-- Brand Text -->
+  <text x="48" y="27" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="1.2" fill="#12304A">STAY<tspan fill="#0B6E6E">SAFE</tspan></text>
+</svg>
