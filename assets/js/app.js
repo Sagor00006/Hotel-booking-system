@@ -70,11 +70,32 @@ window.StaySafe = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Dark mode initialization & toggle
+    const savedTheme = localStorage.getItem('staysafe_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeToggleIcon');
+    const syncThemeIcon = (theme) => {
+        if (themeIcon) {
+            themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars';
+        }
+    };
+    syncThemeIcon(savedTheme);
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('staysafe_theme', next);
+            syncThemeIcon(next);
+        });
+    }
+
     // Initialize Hero Swiper if present
     if (document.querySelector('.hero-swiper') && typeof Swiper !== 'undefined') {
         new Swiper('.hero-swiper', {
             loop: true,
-            autoplay: { delay: 4500, disableOnInteraction: false },
+            autoplay: { delay: 2500, disableOnInteraction: false },
             effect: 'fade',
             fadeEffect: { crossFade: true }
         });

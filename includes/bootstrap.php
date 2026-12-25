@@ -18,11 +18,24 @@ require_once $rootDir . '/config/db.php';
 // Error handling: never expose stack traces in production
 if (APP_ENV === 'production') {
     ini_set('display_errors', '0');
-    error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
+    ini_set('log_errors', '1');
+    error_reporting(E_ALL & ~E_DEPRECATED);
 } else {
     ini_set('display_errors', '1');
     error_reporting(E_ALL);
 }
+
+set_exception_handler(function (Throwable $e): void {
+    error_log('STAYSAFE Uncaught Exception: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        http_response_code(500);
+    }
+    if (APP_ENV !== 'production') {
+        echo '<pre>' . htmlspecialchars((string)$e) . '</pre>';
+    } else {
+        echo 'Internal Server Error';
+    }
+});
 
 // Composer autoloader (PHPMailer)
 $autoloadPath = $rootDir . '/vendor/autoload.php';

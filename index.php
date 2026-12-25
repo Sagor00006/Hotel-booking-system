@@ -14,7 +14,7 @@ $featuredHotels = $pdo->query(
      LEFT JOIN rooms r ON r.hotel_id = h.id AND r.is_active = 1
      LEFT JOIN reviews rv ON rv.hotel_id = h.id
      WHERE h.is_active = 1
-     GROUP BY h.id
+     GROUP BY h.id, d.name
      ORDER BY h.star_rating DESC, avg_rating DESC
      LIMIT 8"
 )->fetchAll();
@@ -44,6 +44,9 @@ require_once __DIR__ . '/includes/header.php';
             <div class="swiper-slide hero-slide" style="background-image:url('/assets/img/dest-1.jpg')"></div>
             <div class="swiper-slide hero-slide" style="background-image:url('/assets/img/dest-4.jpg')"></div>
             <div class="swiper-slide hero-slide" style="background-image:url('/assets/img/dest-7.jpg')"></div>
+            <div class="swiper-slide hero-slide" style="background-image:url('/assets/img/dest-2.jpg')"></div>
+            <div class="swiper-slide hero-slide" style="background-image:url('/assets/img/dest-8.jpg')"></div>
+            <div class="swiper-slide hero-slide" style="background-image:url('/assets/img/dest-9.jpg')"></div>
         </div>
     </div>
     <div class="container hero-content">

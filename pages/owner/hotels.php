@@ -11,7 +11,7 @@ $hotelsStmt = $pdo->prepare(
      JOIN destinations d ON h.destination_id = d.id
      LEFT JOIN rooms r ON r.hotel_id = h.id
      WHERE h.owner_id = ?
-     GROUP BY h.id
+     GROUP BY h.id, d.name
      ORDER BY h.created_at DESC"
 );
 $hotelsStmt->execute([$user['id']]);

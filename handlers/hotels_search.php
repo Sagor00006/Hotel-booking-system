@@ -98,7 +98,7 @@ $sql = "SELECT h.id, h.name, h.address, h.star_rating, h.cover_image, h.amenitie
         JOIN rooms r ON r.hotel_id = h.id
         LEFT JOIN reviews rv ON rv.hotel_id = h.id
         WHERE {$whereSql}
-        GROUP BY h.id
+        GROUP BY h.id, d.name
         ORDER BY {$orderSql}
         LIMIT {$perPage} OFFSET {$offset}";
 

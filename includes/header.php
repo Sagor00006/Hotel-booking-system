@@ -50,6 +50,9 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
                 </li>
             </ul>
             <div class="d-flex align-items-center gap-2">
+                <button type="button" id="themeToggleBtn" class="btn btn-outline-secondary btn-sm" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                    <i class="bi bi-moon-stars" id="themeToggleIcon"></i>
+                </button>
                 <?php if ($user): ?>
                     <?php if ($user['role'] === 'owner'): ?>
                         <a href="/pages/owner/dashboard.php" class="btn btn-outline-primary btn-sm">
