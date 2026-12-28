@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('.hero-swiper') && typeof Swiper !== 'undefined') {
         new Swiper('.hero-swiper', {
             loop: true,
-            autoplay: { delay: 2500, disableOnInteraction: false },
+            autoplay: { delay: 2000, disableOnInteraction: false },
             effect: 'fade',
             fadeEffect: { crossFade: true }
         });
