@@ -21,7 +21,7 @@ if ($action === 'register') {
     $email = strtolower(trim($_POST['email'] ?? ''));
     $phone = trim($_POST['phone'] ?? '');
     $password = $_POST['password'] ?? '';
-    $role = ($_POST['role'] ?? 'customer') === 'owner' ? 'owner' : 'customer';
+    $role = 'customer';
 
     if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 6) {
         setFlash('danger', 'Please provide a valid name, email, and a password of at least 6 characters.');
@@ -49,7 +49,7 @@ if ($action === 'register') {
     ]);
 
     setFlash('success', 'Welcome to STAYSAFE! Your account has been created.');
-    redirect($role === 'owner' ? '/pages/owner/dashboard.php' : '/index.php');
+    redirect('/index.php');
 }
 
 if ($action === 'login') {
