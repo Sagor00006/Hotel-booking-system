@@ -14,7 +14,7 @@ require_once dirname(__DIR__) . '/includes/header.php';
         <div class="col-md-6 col-lg-5">
             <div class="card border-0 shadow-sm rounded-4 p-4">
                 <h2 class="fw-bold text-navy mb-1">Create Account</h2>
-                <p class="text-muted small mb-4">Join STAYSAFE as a traveler or hotel owner.</p>
+                <p class="text-muted small mb-4">Join STAYSAFE as a traveler to book stays across Bangladesh.</p>
 
                 <form action="/handlers/auth.php" method="POST">
                     <?= csrfField() ?>
@@ -31,13 +31,6 @@ require_once dirname(__DIR__) . '/includes/header.php';
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Phone Number</label>
                         <input type="text" name="phone" class="form-control" placeholder="017XXXXXXXX">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Account Type</label>
-                        <select name="role" class="form-select">
-                            <option value="customer">Customer</option>
-                            <option value="owner">Hotel Owner/Admin</option>
-                        </select>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Password</label>
