@@ -208,10 +208,10 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 -- SEED DATA
 -- ===========================================================================
 
--- Seed Users (Password for all: StaySafe@123)
+-- Seed Users (Owners: 123456 | Customer: StaySafe@123)
 INSERT INTO users (id, name, email, phone, password_hash, role) VALUES
-(1, 'Tariqul Islam', 'owner1@staysafe.test', '01711000001', '$2y$10$rXtmGpsTK0Fu3qCDjBhf/eaQvsX.Zvfd8DZKuaiOnlGP6VCHgH7CO', 'owner'),
-(2, 'Nusrat Jahan', 'owner2@staysafe.test', '01711000002', '$2y$10$rXtmGpsTK0Fu3qCDjBhf/eaQvsX.Zvfd8DZKuaiOnlGP6VCHgH7CO', 'owner'),
+(1, 'Mahmudul Hasan Sagor', 'owner1@gmail.com', '01711000001', '$2y$10$pseOj6xSKR4/I9hZsUbE1O1kmDHKuaNxiEEyFdIOYYTgk0NklFULm', 'owner'),
+(2, 'MD. Imtiaz Hossen Limon', 'owner2@gmail.com', '01711000002', '$2y$10$pseOj6xSKR4/I9hZsUbE1O1kmDHKuaNxiEEyFdIOYYTgk0NklFULm', 'owner'),
 (3, 'Arif Rahman', 'customer@staysafe.test', '01811000003', '$2y$10$rXtmGpsTK0Fu3qCDjBhf/eaQvsX.Zvfd8DZKuaiOnlGP6VCHgH7CO', 'customer');
 
 -- Seed 12 Destinations
